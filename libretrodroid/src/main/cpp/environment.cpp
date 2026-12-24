@@ -31,6 +31,7 @@
 #include "vfs/vfsinterfacenegotiation.h"
 #include "vfs/vfs.h"
 #include "microphone/microphoneinterface.h"
+#include "nds_netpacket_bridge.h"
 
 void Environment::initialize(
     const std::string &requiredSystemDirectory,
@@ -340,6 +341,15 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
         case RETRO_ENVIRONMENT_GET_MICROPHONE_INTERFACE:
             LOGD("Called RETRO_ENVIRONMENT_GET_MICROPHONE_INTERFACE");
             return environment_handle_get_microphone_interface(static_cast<struct retro_microphone_interface*>(data));
+
+        case 78:
+            LOGD("Called RETRO_ENVIRONMENT_SET_NETPACKET_INTERFACE");
+            return vulkanst::nds_netpacket::handleEnvironmentSetNetpacketInterface(data);
+
+        case RETRO_ENVIRONMENT_GET_USERNAME:
+            LOGD("Called RETRO_ENVIRONMENT_GET_USERNAME");
+            *reinterpret_cast<const char**>(data) = vulkanst::nds_netpacket::getActiveUsername();
+            return true;
 
         default:
             LOGD("callback environment has been called: %u", cmd);
