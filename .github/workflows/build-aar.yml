@@ -1,0 +1,37 @@
+name: Build LibretroDroid AAR
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Instalar NDK y CMake
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'ndk;26.1.10909125 cmake;3.22.1'
+
+      - name: Dar permisos a gradlew
+        run: chmod +x gradlew
+
+      - name: Compilar libreria AAR
+        run: ./gradlew :libretrodroid:assembleRelease
+
+      - name: Subir archivo AAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: libretrodroid-netpacket-aar
+          path: libretrodroid/build/outputs/aar/libretrodroid-release.aar
