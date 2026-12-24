@@ -103,3 +103,10 @@ target_link_libraries(libretrodroid
                       oboe
                       GLESv3
 )
+set(NETPACKET_BRIDGE_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/nds_netpacket_bridge.cpp
+)
+
+target_sources(libretrodroid PRIVATE ${NETPACKET_BRIDGE_SOURCES})
+target_include_directories(libretrodroid PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+
