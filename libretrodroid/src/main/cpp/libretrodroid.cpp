@@ -44,6 +44,7 @@
 #include "utils/rect.h"
 #include "errorcodes.h"
 #include "vfs/vfs.h"
+#include "nds_netpacket_bridge.h"
 
 namespace libretrodroid {
 
@@ -483,6 +484,7 @@ bool LibretroDroid::step() {
         SharedContext::Scope context(sharedContext.get(), SharedContext::Target::Core);
         for (size_t i = 0; i < frames * frameSpeed; i++) {
             core->retro_run();
+            vulkanst::nds_netpacket::pollNetpacketInRetroRun();
         }
     }
 
